@@ -4,14 +4,22 @@
 
 {% block body_attributes %} id="wall"{% endblock %}
 
+{% block styles %}
+    <link rel="stylesheet" href="/assets/css/wall.css">
+{% endblock %}
+
 {% block content %}
-    <h1 id="question">{% if question %}{{ question }}{% else %}Question of the moment{% endif %}</h1>
+    <h1 id="question">{{ question ?? 'Question of the moment' }}</h1>
     <div id="mainTexts"><ul class="tlt"></ul></div>
     <div id="tweetImg"></div>
     <button id="fullscreen" type="button" title="Toggle fullscreen">Fullscreen</button>
+
+    {# The first batch, in the exact JSON contract POST /feed emits. The browser
+       renders it and every polled batch through the SAME JS renderer — the fix
+       for the legacy server-render/JSON-rerender key mismatch (R1 §1). #}
+    <script id="initial-posts" type="application/json">{{ posts|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG'))|raw }}</script>
 {% endblock %}
 
 {% block scripts %}
-    {# Wall JS lands with the public-wall deliverable (feed polling, animation,
-       question crossfade, color cycle). #}
+    <script type="module" src="/assets/js/wall.js"></script>
 {% endblock %}
