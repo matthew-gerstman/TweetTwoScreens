@@ -19,7 +19,6 @@
 // --- Tunables (legacy pacing kept close to the 2012 wall) -------------------
 
 const POST_ON_SCREEN_MS = 7000;   // how long one post stays up
-const ENTER_MS = 700;             // enter animation length
 const LEAVE_MS = 700;             // leave animation length
 const POLL_INTERVAL_MS = 10000;   // interval poll (legacy: 30s; tightened for demo snappiness)
 const QUESTION_POLL_MS = 10000;   // question crossfade check (legacy: 10s)
@@ -124,7 +123,6 @@ function showNext() {
   showImage(post);
 
   item.classList.add('entering');
-  window.setTimeout(() => item.classList.remove('entering'), ENTER_MS);
 
   // Consumption-driven refill: this post is now consumed — if the buffer is
   // running low, ask for the next batch while this one is still on screen.
@@ -133,7 +131,7 @@ function showNext() {
   }
 
   window.setTimeout(() => {
-    item.classList.add('leaving');
+    item.classList.replace('entering', 'leaving');
     hideImage();
     window.setTimeout(() => {
       list.replaceChildren();
