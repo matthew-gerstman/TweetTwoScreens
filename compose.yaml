@@ -3,6 +3,8 @@ services:
     build: .
     ports:
       - "8080:80"
+    # Seed the demo fixture set on every start (idempotent), then serve.
+    command: sh -c "php bin/seed.php && exec apache2-foreground"
     environment:
       DB_HOST: db
       DB_NAME: tweettwoscreens
