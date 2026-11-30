@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: tweettwoscreens
+      DB_USER: tweettwoscreens
+      DB_PASS: tweettwoscreens
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: tweettwoscreens
+      MYSQL_USER: tweettwoscreens
+      MYSQL_PASSWORD: tweettwoscreens
+      MYSQL_ROOT_PASSWORD: tweettwoscreens
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./database/db.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-ptweettwoscreens"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+
+volumes:
+  db-data:

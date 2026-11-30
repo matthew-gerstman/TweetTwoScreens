@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}TweetTwoScreens — Live Wall{% endblock %}
+
+{% block body_attributes %} id="wall"{% endblock %}
+
+{% block content %}
+    <h1 id="question">{% if question %}{{ question }}{% else %}Question of the moment{% endif %}</h1>
+    <div id="mainTexts"><ul class="tlt"></ul></div>
+    <div id="tweetImg"></div>
+    <button id="fullscreen" type="button" title="Toggle fullscreen">Fullscreen</button>
+{% endblock %}
+
+{% block scripts %}
+    {# Wall JS lands with the public-wall deliverable (feed polling, animation,
+       question crossfade, color cycle). #}
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}TweetTwoScreens — Monitor{% endblock %}
+
+{% block body_attributes %} id="monitor"{% endblock %}
+
+{% block content %}
+    <header>
+        <h1>Operator Monitor</h1>
+        {# Settings toggles and editors land with the operator-monitor deliverable. #}
+    </header>
+    <main class="panes">
+        <section id="pending-pane">
+            <h2>Pending</h2>
+            <ul id="pending_tweets">
+                {% for post in pending %}
+                    <li data-id="{{ post.id }}">{{ post.body }}</li>
+                {% else %}
+                    <li class="empty">No pending posts.</li>
+                {% endfor %}
+            </ul>
+        </section>
+        <section id="approved-pane">
+            <h2>Approved</h2>
+            <ul id="approved_tweets">
+                {% for post in approved %}
+                    <li data-id="{{ post.id }}">{{ post.body }}</li>
+                {% else %}
+                    <li class="empty">No approved posts.</li>
+                {% endfor %}
+            </ul>
+        </section>
+    </main>
+{% endblock %}
