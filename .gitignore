@@ -1,2 +1,4 @@
-
-application/libraries/Twitteroauth.php
+/vendor/
+.phpunit.result.cache
+.phpunit.cache/
+.env

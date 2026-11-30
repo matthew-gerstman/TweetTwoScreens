@@ -1,0 +1,12 @@
+# Rewrite every request that is not a real file or directory to the
+# Slim front controller.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Serve existing files (assets) and directories directly.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
