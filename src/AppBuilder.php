@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App;
 
 use App\Database\ConnectionFactory;
+use App\Http\FeedController;
 use App\Http\MonitorController;
 use App\Http\WallController;
 use DI\Container;
@@ -48,6 +49,8 @@ final class AppBuilder
         $app->addErrorMiddleware(true, true, true);
 
         $app->get('/', WallController::class)->setName('wall');
+        $app->post('/feed', [FeedController::class, 'feed'])->setName('feed');
+        $app->get('/question', [FeedController::class, 'question'])->setName('question');
         $app->get('/monitor', MonitorController::class)->setName('monitor');
 
         return $app;

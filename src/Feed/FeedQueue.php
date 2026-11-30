@@ -66,7 +66,7 @@ final class FeedQueue
     {
         $statement = $this->pdo->prepare(
             "SELECT p.id, p.body, p.image_url, p.engagement, p.status,
-                    p.shown_at, p.created_at, a.username
+                    p.shown_at, p.created_at, a.username, a.avatar_url
              FROM posts p
              JOIN authors a ON a.id = p.author_id
              WHERE p.status = 'approved' AND {$where}
