@@ -34,6 +34,11 @@ final class FeedQueue
      */
     public function take(int $count): array
     {
+        if (!$this->wallVisible()) {
+            // The show-wall toggle is off: the operator has gated the feed.
+            return [];
+        }
+
         $posts = $this->select(
             where: "p.shown_at IS NULL",
             orderBy: 'p.engagement DESC, p.id ASC',
@@ -57,6 +62,13 @@ final class FeedQueue
         }
 
         return $posts;
+    }
+
+    private function wallVisible(): bool
+    {
+        $row = $this->pdo->query('SELECT show_wall FROM settings LIMIT 1')->fetch(\PDO::FETCH_ASSOC);
+
+        return $row !== false && (int) $row['show_wall'] === 1;
     }
 
     /**

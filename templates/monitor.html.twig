@@ -4,31 +4,79 @@
 
 {% block body_attributes %} id="monitor"{% endblock %}
 
+{% block styles %}
+    <link rel="stylesheet" href="/assets/css/monitor.css">
+{% endblock %}
+
 {% block content %}
     <header>
         <h1>Operator Monitor</h1>
-        {# Settings toggles and editors land with the operator-monitor deliverable. #}
-    </header>
-    <main class="panes">
-        <section id="pending-pane">
-            <h2>Pending</h2>
-            <ul id="pending_tweets">
-                {% for post in pending %}
-                    <li data-id="{{ post.id }}">{{ post.body }}</li>
-                {% else %}
-                    <li class="empty">No pending posts.</li>
-                {% endfor %}
-            </ul>
+        <p id="local-only-note" class="local-only-note" role="note">
+            This panel is unauthenticated by design — local use only.
+            Never expose it beyond localhost.
+        </p>
+
+        <section id="settings" class="card">
+            <h2>Settings</h2>
+            <label class="toggle">
+                <input type="checkbox" id="toggle-auto-approve">
+                Auto-approve new posts (skip pending)
+            </label>
+            <label class="toggle">
+                <input type="checkbox" id="toggle-show-wall">
+                Show wall (feed gate)
+            </label>
+            <label for="question-input">Question of the moment</label>
+            <textarea id="question-input" rows="2"></textarea>
+            <button type="button" data-action="save-question">Save question</button>
         </section>
-        <section id="approved-pane">
-            <h2>Approved</h2>
-            <ul id="approved_tweets">
-                {% for post in approved %}
-                    <li data-id="{{ post.id }}">{{ post.body }}</li>
-                {% else %}
-                    <li class="empty">No approved posts.</li>
-                {% endfor %}
-            </ul>
+    </header>
+
+    <main class="panes">
+        <section id="pending-pane" class="card">
+            <h2>Pending <span id="pending-count" class="count"></span></h2>
+            <ul id="pending_tweets"></ul>
+        </section>
+        <section id="approved-pane" class="card">
+            <h2>Approved <span id="approved-count" class="count"></span></h2>
+            <ul id="approved_tweets"></ul>
         </section>
     </main>
+
+    <div class="cards-row">
+        <section id="authors-card" class="card">
+            <h2>Authors</h2>
+            <form data-form="author">
+                <input type="text" name="username" placeholder="username" maxlength="50" required>
+                <button type="submit" name="intent" value="allow">Allow</button>
+                <button type="submit" name="intent" value="block">Block</button>
+            </form>
+            <h3>Allowed <span class="hint">(auto-approve + boost)</span></h3>
+            <ul id="allowed_users" class="chip-list"></ul>
+            <h3>Blocked</h3>
+            <ul id="blocked_users" class="chip-list"></ul>
+        </section>
+
+        <section id="keywords-card" class="card">
+            <h2>Keywords</h2>
+            <form data-form="keyword">
+                <input type="text" name="phrase" placeholder="phrase" maxlength="30" required>
+                <button type="submit">Add</button>
+            </form>
+            <ul id="keywords" class="chip-list"></ul>
+        </section>
+
+        <section id="banned-words-card" class="card">
+            <h2>Banned words</h2>
+            <form data-form="banned-word">
+                <input type="text" name="word" placeholder="word" maxlength="100" required>
+                <button type="submit">Add</button>
+            </form>
+            <ul id="banned_words" class="chip-list"></ul>
+        </section>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script type="module" src="/assets/js/monitor.js"></script>
 {% endblock %}

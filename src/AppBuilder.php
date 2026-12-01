@@ -51,7 +51,23 @@ final class AppBuilder
         $app->get('/', WallController::class)->setName('wall');
         $app->post('/feed', [FeedController::class, 'feed'])->setName('feed');
         $app->get('/question', [FeedController::class, 'question'])->setName('question');
+
+        // Operator panel — unauthenticated by documented, local-only decision.
         $app->get('/monitor', MonitorController::class)->setName('monitor');
+        $app->get('/monitor/state', [MonitorController::class, 'state'])->setName('monitor_state');
+        $app->post('/monitor/approve', [MonitorController::class, 'approve'])->setName('monitor_approve');
+        $app->post('/monitor/push', [MonitorController::class, 'push'])->setName('monitor_push');
+        $app->post('/monitor/remove', [MonitorController::class, 'remove'])->setName('monitor_remove');
+        $app->post('/monitor/allow', [MonitorController::class, 'allow'])->setName('monitor_allow');
+        $app->post('/monitor/allow/remove', [MonitorController::class, 'allowRemove'])->setName('monitor_allow_remove');
+        $app->post('/monitor/block', [MonitorController::class, 'block'])->setName('monitor_block');
+        $app->post('/monitor/block/remove', [MonitorController::class, 'blockRemove'])->setName('monitor_block_remove');
+        $app->post('/monitor/keywords/add', [MonitorController::class, 'addKeyword'])->setName('monitor_keywords_add');
+        $app->post('/monitor/keywords/remove', [MonitorController::class, 'removeKeyword'])->setName('monitor_keywords_remove');
+        $app->post('/monitor/banned-words/add', [MonitorController::class, 'addBannedWord'])->setName('monitor_banned_words_add');
+        $app->post('/monitor/banned-words/remove', [MonitorController::class, 'removeBannedWord'])->setName('monitor_banned_words_remove');
+        $app->post('/monitor/question', [MonitorController::class, 'question'])->setName('monitor_question');
+        $app->post('/monitor/toggles', [MonitorController::class, 'toggles'])->setName('monitor_toggles');
 
         return $app;
     }
