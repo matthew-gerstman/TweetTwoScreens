@@ -219,12 +219,17 @@ final class Moderator
             return;
         }
 
-        $statement = $this->pdo->prepare(
+        // PDO would bind a bool as '' (invalid for a tinyint column) — read
+        // the current row and update in integers only.
+        $statement = $this->pdo->query('SELECT auto_approve, show_wall FROM settings LIMIT 1');
+        $current = $statement->fetch(\PDO::FETCH_ASSOC) ?: ['auto_approve' => 0, 'show_wall' => 1];
+
+        $update = $this->pdo->prepare(
             'UPDATE settings SET auto_approve = ?, show_wall = ?'
         );
-        $statement->execute([
-            $autoApprove === null ? $this->settings()['autoApprove'] : (int) $autoApprove,
-            $showWall === null ? $this->settings()['showWall'] : (int) $showWall,
+        $update->execute([
+            $autoApprove === null ? (int) $current['auto_approve'] : (int) $autoApprove,
+            $showWall === null ? (int) $current['show_wall'] : (int) $showWall,
         ]);
     }
 

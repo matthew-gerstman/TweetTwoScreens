@@ -149,7 +149,8 @@ final class MonitorEndpointTest extends TestCase
 
         // Removed posts vanish from the board but survive as rows.
         $state = $this->state();
-        self::assertSame([], $state['approved']);
+        self::assertSame(['innocent'], array_column($state['approved'], 'author'), 'The removed post must leave the board');
+        self::assertNotContains('doomed', array_column($state['pending'], 'author'));
     }
 
     public function testBlockAddsRowAndRemovesTheAuthorsExistingPosts(): void
@@ -177,15 +178,15 @@ final class MonitorEndpointTest extends TestCase
         $response = $this->postJson('/monitor/allow', ['username' => 'TrustedFan']);
 
         self::assertSame(200, $response['status']);
-        self::assertSame(1, $this->countRows('allowed_users', 'trusted_fan'), 'Usernames store lowercase');
+        self::assertSame(1, $this->countRows('allowed_users', 'trustedfan'), 'Usernames store lowercase');
 
         // A repeat allow must not duplicate the row.
-        $this->postJson('/monitor/allow', ['username' => 'trusted_fan']);
-        self::assertSame(1, $this->countRows('allowed_users', 'trusted_fan'));
+        $this->postJson('/monitor/allow', ['username' => 'trustedfan']);
+        self::assertSame(1, $this->countRows('allowed_users', 'trustedfan'));
 
         // Future posts skip pending entirely (the allowlist bypass).
         $filter = new ContentFilter($this->pdo);
-        $postId = $filter->ingest('trusted_fan', 'straight onto the wall');
+        $postId = $filter->ingest('trustedfan', 'straight onto the wall');
         self::assertNotNull($postId);
         self::assertSame('approved', $this->postStatus($postId));
     }

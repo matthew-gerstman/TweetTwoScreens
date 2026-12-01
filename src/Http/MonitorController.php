@@ -38,7 +38,7 @@ final class MonitorController
 
     public function approve(Request $request, Response $response): Response
     {
-        return $this->guard($response, function () use ($request): Response {
+        return $this->guard($response, function () use ($request, $response): Response {
             $id = $this->postId($request);
 
             return $this->moderator()->approve($id)
