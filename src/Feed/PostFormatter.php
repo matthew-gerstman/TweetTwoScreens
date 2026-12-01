@@ -41,4 +41,26 @@ final class PostFormatter
                 ->format(DateTimeInterface::ATOM),
         ];
     }
+
+    /**
+     * The operator panel's list-row shape: the same contract as the wall,
+     * plus the two moderation-relevant fields. Extending — not replacing —
+     * the wall contract keeps one post shape everywhere (R1 §1).
+     *
+     * @param array<string, mixed> $row a FeedQueue-shaped row that also
+     *                                  carries `status`
+     *
+     * @return array<string, mixed> toContract() plus `status` and `shownAt`
+     */
+    public static function toMonitorRow(array $row): array
+    {
+        return [
+            ...self::toContract($row),
+            'status' => (string) $row['status'],
+            'shownAt' => $row['shown_at'] === null
+                ? null
+                : (new DateTimeImmutable((string) $row['shown_at'], new DateTimeZone('UTC')))
+                    ->format(DateTimeInterface::ATOM),
+        ];
+    }
 }
